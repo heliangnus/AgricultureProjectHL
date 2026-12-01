@@ -54,11 +54,15 @@ pipeline{
               //归档cucumber报告，截图等
               archiveArtifacts artifacts: 'target/cucumber-reports/**',
               fingerprint: true,
-              allowEmpty : true
+              allowEmptyArchive : true
            }
        }
 
-       //========构建后通知=============
+
+
+    }
+
+	 //========构建后通知=============
        post{
           success {
             echo '流水线构建成功'
@@ -71,7 +75,5 @@ pipeline{
              cleanWs()
           }
        }
-
-    }
 
 }
