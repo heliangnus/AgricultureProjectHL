@@ -18,7 +18,7 @@ pipleline{
                git(
                    url: "${REPO_URL}",
                    branch: "${BRANCH}",
-                   credentialsId: 'git-credential-id'
+                   credentialsId: 'github-ssh-corret'
                )
                //打印当前拉到的commit，方便追溯
                 sh 'git log -l --pretty=format:"%h %an %ad %s" --date=short'
