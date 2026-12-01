@@ -1,0 +1,17 @@
+{
+  "preData": {
+    "merchantNo": "2234234324324",
+    "userId": "3453454",
+    "beforeCreateOrderNo": "234234234324324"
+  },
+  "inputData": {
+    "orderNo": "32432432432421121",
+    "amount": "1111",
+    "payType": "ATM"
+  },
+  "expectData": {
+    "expectCode": 200,
+    "expectMsg": "测试通过",
+    "expectSuccess": true
+  }
+}

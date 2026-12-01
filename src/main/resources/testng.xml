@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="用户管理" thread-count="2" parallel="false">
+    <test name="EARTH差错管理平台审批流程测试用例" preserve-order="true">
+        <classes>
+            <class name="Earth.API.InterFaceEarthTest"/>
+        </classes>
+    </test>
+    
+
+    <!--所有@Test全局设置监听器，观察者模式，加入更多的观察者，继承观察者接口(带有onTestFailure,onTestSuccess等方法),TestNg发生某件事情的时候自动触发调用观察者接口的方法，这样就自动通知到所有人了，类似大家注册公众号，公众号有事情临时通知所有观察者，注册者 -->
+    <listeners><!--全局注册所有监听器，所有测试类自动生效 -->
+        <!--统一异常捕获，日志，截图 -->
+        <listener class-name="Earth.Listener.AllureListener"></listener>
+        <listener class-name="Earth.Listener.TestExceptionListener"></listener>
+        <listener class-name="Earth.Listener.RetryListener"></listener>
+
+    </listeners>
+</suite>

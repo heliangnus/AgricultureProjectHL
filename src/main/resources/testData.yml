@@ -1,0 +1,8 @@
+preData:
+  merchantNo: 223333333333333333
+  userId: 863234322
+  beforeCreateOrderNo: "23424324234234"
+inputData:
+  orderNo: 23424234
+  amount: 222
+  payType: ATM
