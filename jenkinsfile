@@ -8,12 +8,9 @@ pipleline{
    }
    options {
        buildDiscarder(logRotator(numToKeepStr:'10')  //保留最近10次构建
-       timeout(time: 30, until: 'MINUTES')
+       timeout(time: 30, unit: 'MINUTES')
+       disableConcurrentBuilds()
    }
-
-   disableConcurrentBuilds()
-   }
-
     stages{
        stage('Checkout SCM'){
             steps {
@@ -47,7 +44,8 @@ pipleline{
 
        }
 
-//=======阶段3：归档测试报告产物=================
+
+
 //=======阶段3：归档测试报告产物=================
        //=======阶段3：归档测试报告产物=================
        stage('Archive Artifacts'){
