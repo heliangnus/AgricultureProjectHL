@@ -31,10 +31,12 @@ pipeline{
        stage('Build&Test'){
            steps{
               echo '===========Maven 编译并执行cucumber测试=========='
-              //bat 'mvn ${MAVEN_GOALS}'
-              bat 'mvn clean test'
-           }
+              catchError(buildResult:'FAILURE', stageResult: 'FAILURE'){
+                  //bat 'mvn ${MAVEN_GOALS}'
+                  bat 'mvn clean test'
+              }
 
+           }
 
        }
 
@@ -54,23 +56,40 @@ pipeline{
        }
 
 
+       stage('Check Allure and Docker Installed----'){
+          tools {
+             allure 'allure2'
+             docker 'MyDocker'
+          }
+          steps{
+             bat 'allure --version'
+             bat 'docker --version'
+          }
+       }
+
+
 
     }
 
 	 //========构建后通知=============
        post{
          always {
+           script{
+              allure(
+                 commandline:'allure2',
                  //收集allure-results
-                 allure includeProperties: false,
+                 includeProperties: false,
                  jdk: '',
                  results:[[path: 'target/allure-results']]
-                 cleanWs()
-             }
+              )
+           }
+           cleanWs();
+        }
           success {
-            echo '流水线构建成功'
+            echo '流水线构建成功1111111111'
           }
           failure {
-             echo '流水线构建失败'
+             echo '流水线构建失败22222222222'
           }
 
        }
