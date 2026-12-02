@@ -59,11 +59,14 @@ pipeline{
        stage('Check Allure and Docker Installed----'){
           tools {
              allure 'allure2'
-             docker 'MyDocker'
           }
           steps{
+             script {
+                def dockerHome = tool 'MyDocker'
+                echo "Docker cli path: ${dockerHome}"
+             }
              bat 'allure --version'
-             bat 'docker --version'
+             bat "${tool 'MyDocker'}\\docker.exe --version"
           }
        }
 
