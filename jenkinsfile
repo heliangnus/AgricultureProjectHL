@@ -14,33 +14,39 @@ pipeline{
     stages{
        stage('Checkout SCM'){
             steps {
-               echo '======get sourceCode from Git 001======='
+               echo '======get sourceCode from Git======='
                git(
                    url: "${REPO_URL}",
                    branch: "${BRANCH}",
                    credentialsId: 'github-ssh-corret'
                )
                //打印当前拉到的commit，方便追溯
-                bat 'git log -1 --pretty=format:"%%h %%an %%ad %%s" --date=short'
+                sh 'git log -l --pretty=format:"%h %an %ad %s" --date=short'
 
              }
 
        }
 
-       //===============阶段2: Maven 构建&跑测试 002
+       //===============阶段2: Maven 构建&跑测试
        stage('Build&Test'){
            steps{
               echo '===========Maven 编译并执行cucumber测试=========='
-              bat 'mvn ${MAVEN_GOALS}'
+              sh 'mvn ${MAVEN_GOALS}'
            }
-
+           post {
+               always {
+                  //收集allure-results
+                  allure includeProperties: false,
+                  jdk: '',
+                  results:[[path: 'target/allure-results']]
+               }
+           }
 
        }
 
 
 
-
-//=======阶段3：归档测试报告产物003=================
+//=======阶段3：归档测试报告产物=================
        //=======阶段3：归档测试报告产物=================
        stage('Archive Artifacts'){
            steps{
@@ -48,32 +54,24 @@ pipeline{
               //归档cucumber报告，截图等
               archiveArtifacts artifacts: 'target/cucumber-reports/**',
               fingerprint: true,
-              allowEmptyArchive : true
+              allowEmpty : true
            }
        }
 
-
-
-    }
-
-	 //========构建后通知=============
+       //========构建后通知=============
        post{
-         always {
-                 //收集allure-results
-                 allure includeProperties: false,
-                 jdk: '',
-                 results:[[path: 'target/allure-results']]
-                 cleanWs()
-             }
           success {
             echo '流水线构建成功'
           }
           failure {
              echo '流水线构建失败'
           }
-
+          always {
+             echo '============清理临时文件============='
+             cleanWs()
+          }
        }
 
-
+    }
 
 }
