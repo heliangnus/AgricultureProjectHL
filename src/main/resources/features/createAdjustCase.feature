@@ -5,7 +5,7 @@ Feature: 创建调账单
      And 点击登录按钮
 
 
-
+@smoke
   Scenario: 处理新建立的单子
      When 点击业务申请调账和点击待办任务和在调账单ID输入 "YWBG202608121223121231" 和点击查询和点击处理按钮
      And 在开放通用调账OAC_ACTG_ADJ_ACC点击新增脚本
