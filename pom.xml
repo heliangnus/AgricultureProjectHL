@@ -81,7 +81,7 @@
     <dependency>
       <groupId>org.projectlombok</groupId>
       <artifactId>lombok</artifactId>
-      <version>1.16.14</version>
+      <version>1.18.32</version>
     </dependency>
 
 
@@ -238,9 +238,6 @@
           <suiteXmlFiles>
             <suiteXmlFile>src/main/resources/testng.xml</suiteXmlFile>
           </suiteXmlFiles>
-          <argLine>
-            -javaagent:"${settings.localRepository}\org\aspectjweaver\1.9.2\aspectjweaver-1.9.2.jar"
-          </argLine>
           <testFailureIgnore>true</testFailureIgnore>
           <systemProperties>
             <property>

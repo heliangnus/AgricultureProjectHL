@@ -31,7 +31,8 @@ pipeline{
        stage('Build&Test'){
            steps{
               echo '===========Maven 编译并执行cucumber测试=========='
-              bat 'mvn ${MAVEN_GOALS}'
+              //bat 'mvn ${MAVEN_GOALS}'
+              bat 'mvn clean test'
            }
 
 
@@ -46,7 +47,7 @@ pipeline{
            steps{
               echo '============归档测试产物============'
               //归档cucumber报告，截图等
-              archiveArtifacts artifacts: 'target/cucumber-reports/**',
+              archiveArtifacts artifacts: 'target/cucumber-reports/**,allure-results/**',
               fingerprint: true,
               allowEmptyArchive : true
            }

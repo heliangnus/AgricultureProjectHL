@@ -35,7 +35,7 @@ public class InterFaceEarthTest {
     }
 
 
-    @Test(description = "编写方案",dependsOnMethods = "testHandleCase",priority = 2)
+    @Test(description = "编写方案",dependsOnMethods = "testHanldCase",priority = 2)
     public void testadjustCaseStrategy(){
         earthAPI.adjustCaseStrategy();
         System.out.println("编写方案完成");
