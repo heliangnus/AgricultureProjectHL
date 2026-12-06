@@ -94,9 +94,9 @@ pipeline{
                  <p>taskName: ${env.JOB_NAME}</p>
                  <p> Build No.: ${env.BUILD_NUMBER}</p>
                  <p> Build_URL: <a href="${allureUrl}">${allureUrl}</a></p>
-                 <p>Build Time: ${new Date()}</p>
+                 <p>Build Time: ${new Date().format("yyyy-MM-dd HH:mm:ss")}</p>
               """
-              emailText (
+              emaillext (
                  to: "heliangnus@126.com",
                  subject: subject,
                  body: content,
