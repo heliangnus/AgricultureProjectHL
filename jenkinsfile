@@ -85,6 +85,25 @@ pipeline{
                  jdk: '',
                  results:[[path: 'target/allure-results']]
               )
+
+              //======邮件发送逻辑====================
+              def subject = "[自动化测试] ${env.JOB_NAME} #${env.BUILD_NUMBER" ${currentBuild.currentResult}"
+              def allureUrl = "${env.BUILD_URL}allure/"
+              def content = """
+                 <h3> 自动化测试流水线testResult: ${currentBuild.currentResult}</h3>
+                 <p>taskName: ${env.JOB_NAME}</p>
+                 <p> Build No.: ${env.BUILD_NUMBER}</p>
+                 <p> Build_URL: <a href="${allureUrl}">${allureUrl}</a></p>
+                 <p>Build Time: ${new Date()}</p>
+              """
+              emailText (
+                 to: "heliangnus@126.com",
+                 subject: subject,
+                 body: content,
+                 mimeType: 'text/html'
+              )
+              //===================================
+
            }
            cleanWs();
         }
