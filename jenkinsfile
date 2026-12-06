@@ -96,7 +96,7 @@ pipeline{
                  <p> Build_URL: <a href="${allureUrl}">${allureUrl}</a></p>
                  <p>Build Time: ${new Date().format("yyyy-MM-dd HH:mm:ss")}</p>
               """
-              emaillext (
+              mail(
                  to: "heliangnus@126.com",
                  subject: subject,
                  body: content,
