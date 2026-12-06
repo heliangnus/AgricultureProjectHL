@@ -87,7 +87,7 @@ pipeline{
               )
 
               //======邮件发送逻辑====================
-              def subject = "[自动化测试] ${env.JOB_NAME} #${env.BUILD_NUMBER ${currentBuild.currentResult}"
+              def subject = "[自动化测试] ${env.JOB_NAME} #${env.BUILD_NUMBER} ${currentBuild.currentResult}"
               def allureUrl = "${env.BUILD_URL}allure/"
               def content = """
                  <h3> 自动化测试流水线testResult: ${currentBuild.currentResult}</h3>
